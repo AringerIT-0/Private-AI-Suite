@@ -1,0 +1,16 @@
+# Dockhand selbst. In DSM: Container Manager > Projekt > Erstellen, Pfad /volume1/docker/dockhand
+# Der Docker-Socket bedeutet Vollzugriff auf das NAS: nie ins Internet freigeben, Anmeldung sofort einschalten.
+name: dockhand
+services:
+  dockhand:
+    image: fnsys/dockhand:v1.0.62
+    container_name: dockhand
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      SKIP_DF_COLLECTION: "true"   # für Synology empfohlen
+      COMPOSE_TIMEOUT: "3600"      # der erste Start lädt mehrere GB
+    ports: ["3866:3000"]           # nur im Heimnetz
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /volume1/docker/dockhand/data:/app/data

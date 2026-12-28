@@ -1,0 +1,14 @@
+# Geheimnisse
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+schluessel*/
+
+# Erzeugtes und Systemdateien
+__pycache__/
+*.pyc
+.DS_Store
+@eaDir/
+Thumbs.db
