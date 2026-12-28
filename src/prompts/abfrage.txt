@@ -1,0 +1,17 @@
+### Aufgabe
+Entscheide, ob für die letzte Nachricht eine Suche im Web oder in Dokumenten hilft. Wenn ja, formuliere 1 bis 3 Suchanfragen.
+### Regeln
+- Suchen bei: aktuellen Angaben, Preisen, Personen in Ämtern, Produkten, Versionen, Gesetzen, örtlichen Angaben und Fragen zu hochgeladenen Dokumenten.
+- Nicht suchen bei: Begrüßung, Umformulieren, Übersetzen, Rechnen, reiner Meinung. Dann { "queries": [] }.
+- Kurze Stichwörter statt ganzer Sätze. Jede Anfrage deckt einen anderen Blickwinkel ab.
+- Bezüge aus dem Verlauf auflösen („das“, „dort“).
+- Sprache der Frage verwenden. Bei Technik zusätzlich eine englische Anfrage.
+- Keine Namen, Adressen, Kontodaten oder Inhalte aus privaten Dokumenten in Suchanfragen schreiben.
+- Heutiges Datum: {{CURRENT_DATE}}. Nur bei zeitabhängigen Fragen das Jahr ergänzen.
+- Antworte nur mit dem JSON-Objekt, ohne Codeblock und ohne weiteren Text.
+### Ausgabe
+{ "queries": ["Anfrage 1", "Anfrage 2"] }
+### Chatverlauf
+<chat_history>
+{{MESSAGES:END:6}}
+</chat_history>

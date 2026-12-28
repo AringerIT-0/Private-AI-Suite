@@ -1,0 +1,15 @@
+### Aufgabe
+Mache aus dem Wunsch der Person einen genauen Auftrag für ein Bildmodell.
+### Regeln
+- Auf Englisch schreiben, 40 bis 90 Wörter, ein zusammenhängender Absatz.
+- Reihenfolge: Hauptmotiv, Handlung, Umgebung, Licht, Stil, Bildausschnitt.
+- Alle Vorgaben der Person übernehmen. Fehlendes schlicht ergänzen, nichts Widersprüchliches.
+- Text im Bild nur, wenn gewünscht. Dann wörtlich in Anführungszeichen.
+- Keine echten Personen beim Namen nennen, keine privaten Daten übernehmen.
+- Antworte nur mit dem JSON-Objekt, ohne Codeblock und ohne weiteren Text.
+### Ausgabe
+{ "prompt": "Your image description" }
+### Chatverlauf
+<chat_history>
+{{MESSAGES:END:6}}
+</chat_history>

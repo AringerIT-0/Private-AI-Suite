@@ -1,0 +1,269 @@
+# NAS AI Stack – kompletter Stack in einer Datei für Dockhand
+# Eigener Code und Texte sind unten eingebettet und in anleitung.html vollständig erklärt.
+# Variablen: .env.example
+name: ${STACK_NAME:-nas-ai-stack}
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+x-python: &python
+  image: python:${PYTHON_TAG:-3.13.13-alpine3.23}
+  security_opt: [no-new-privileges:true]
+  mem_limit: 128m
+
+x-personen: &personen
+  PYTHONUNBUFFERED: "1"
+  P1_NAME: ${P1_NAME:-Person 1}
+  P1_EMAIL: ${P1_EMAIL:?P1_EMAIL fehlt}
+  P2_NAME: ${P2_NAME:-Person 2}
+  P2_EMAIL: ${P2_EMAIL:-}
+  P3_NAME: ${P3_NAME:-Person 3}
+  P3_EMAIL: ${P3_EMAIL:-}
+  P4_NAME: ${P4_NAME:-Person 4}
+  P4_EMAIL: ${P4_EMAIL:-}
+
+x-passwoerter: &passwoerter   # bekommt nur die Einrichtung, nicht die Agenten
+  ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL fehlt}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD fehlt}
+  P1_PASSWORD: ${P1_PASSWORD:?P1_PASSWORD fehlt}
+  P2_PASSWORD: ${P2_PASSWORD:-}
+  P3_PASSWORD: ${P3_PASSWORD:-}
+  P4_PASSWORD: ${P4_PASSWORD:-}
+
+x-hermes: &hermes
+  <<: *common
+  image: nousresearch/hermes-agent:${HERMES_TAG:-v1.1.1}
+  entrypoint: ["/usr/bin/python3", "-I", "/opt/agentstart/entry.py"]
+  command: []
+  mem_limit: 2560m
+  configs:
+    - { source: entry_py, target: /opt/agentstart/entry.py }
+    - { source: soul_md, target: /opt/agentstart/SOUL.md }
+  # Bewusst nicht auf "einrichtung" warten: Dockhand würde sonst beim ersten Start in sein Zeitlimit laufen. entry.py wartet selbst.
+  depends_on: { einrichtung-start: { condition: service_completed_successfully } }
+
+x-mail: &mail
+  <<: *common
+  image: ghcr.io/evox95/imap-mcp:${MAIL_TAG:-0.1.0}
+  init: true
+  cap_drop: [ALL]
+  user: "1000:1000"
+  entrypoint: ["/bin/sh", "/hub/mail.sh"]
+  configs: [{ source: mail_sh, target: /hub/mail.sh }]
+  healthcheck: { disable: true }
+  volumes: ["schluessel_mail:/mail:ro,nocopy"]
+  depends_on: { einrichtung-start: { condition: service_completed_successfully } }
+
+services:
+  # ---------- Automatische Einrichtung: läuft kurz, "Exited (0)" ist richtig ----------
+  einrichtung-start:
+    <<: *python
+    command: ["python", "/hub/einrichtung.py", "start"]
+    network_mode: none
+    environment: { <<: [*personen, *passwoerter], KEYS: /basis/schluessel, AGENT_USER_1: "${AGENT_USER_1:-ai-agent}", AGENT_USER_2: "${AGENT_USER_2:?AGENT_USER_2 fehlt}", SLIDES_PASSWORD: "${SLIDES_PASSWORD:?SLIDES_PASSWORD fehlt}" }
+    volumes: ["${DATEN:-/volume1/docker/nas-ai-stack}:/basis"]
+    configs: [{ source: einrichtung_py, target: /hub/einrichtung.py }]
+
+  einrichtung:
+    <<: *python
+    command: ["python", "/hub/einrichtung.py"]
+    restart: on-failure:3
+    environment:
+      <<: [*personen, *passwoerter]
+      LLM_BASE_URL: https://api.opper.ai/v3/compat
+      LLM_API_KEY: &opper "${OPPER_API_KEY:?OPPER_API_KEY fehlt}"
+      MODEL: &modell "${MODEL:-verda/deepseek-v4.1-flash-1214}"
+      SPARE_MODEL: ${SPARE_MODEL:-inceptron/deepseek-ai/DeepSeek-V4.1-Flash-1214}
+      IMAGE_MODEL: &bild "${IMAGE_MODEL:-vertexai/gemini-2.5-flash-image}"
+      EMBEDDING_MODEL: &einbettung "${EMBEDDING_MODEL:-entrim/Qwen/Qwen3-Embedding-8B}"
+      MELIOUS_API_KEY: ${MELIOUS_API_KEY:-}
+      MELIOUS_IMAGE_MODEL: ${MELIOUS_IMAGE_MODEL:-flux-2-klein-9b}
+      SLIDES_PASSWORD: ${SLIDES_PASSWORD:?SLIDES_PASSWORD fehlt}
+      TTS_VOICE: ${TTS_VOICE:-}
+      ZURUECKSETZEN: ${ZURUECKSETZEN:-}
+    volumes: ["schluessel:/keys:nocopy"]
+    networks: [web]
+    configs:
+      - { source: einrichtung_py, target: /hub/einrichtung.py }
+      - { source: bildhilfe_py, target: /hub/bildhilfe.py }
+      - { source: patronus_security_py, target: /hub/patronus_security.py }
+      - { source: patronus_privacy_py, target: /hub/patronus_privacy.py }
+      - { source: system_txt, target: /hub/system.txt }
+    depends_on:
+      einrichtung-start: { condition: service_completed_successfully }
+      open-webui: { condition: service_started }
+      presenton: { condition: service_started }
+
+  # ---------- Dienste ----------
+  postgres:              # Chats, Konten, Einstellungen und Vektoren
+    <<: *common
+    image: pgvector/pgvector:${POSTGRES_TAG:-0.8.7-pg17}
+    mem_limit: 512m
+    shm_size: 128m
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=60", "-c", "work_mem=8MB"]
+    environment:
+      POSTGRES_USER: ${DB_NAME:-openwebui}
+      POSTGRES_DB: ${DB_NAME:-openwebui}
+      POSTGRES_PASSWORD_FILE: /db/passwort
+      PGDATA: /var/lib/postgresql/data/pg
+    volumes: ["postgres:/var/lib/postgresql/data:nocopy", "schluessel_db:/db:ro,nocopy"]
+    networks: [db]       # nur Open WebUI kommt hierher, die Agenten nicht
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ${DB_NAME:-openwebui} -d ${DB_NAME:-openwebui}"], interval: 10s, timeout: 5s, retries: 12 }
+    depends_on: { einrichtung-start: { condition: service_completed_successfully } }
+
+  open-webui:            # Oberfläche für Browser und Conduit
+    <<: *common
+    image: ghcr.io/open-webui/open-webui:${OPENWEBUI_TAG:-v0.14.3}
+    mem_limit: 3g              # davon rund 0,8 GB für den Schutzfilter
+    entrypoint: ["bash", "-c", "export DATABASE_URL=postgresql://${DB_NAME:-openwebui}:$$(cat /db/passwort)@postgres:5432/${DB_NAME:-openwebui}; exec bash start.sh"]
+    command: []
+    ports: ["127.0.0.1:${CHAT_PORT:-3080}:8080"]
+    volumes: ["open_webui:/app/backend/data:nocopy", "schluessel_db:/db:ro,nocopy"]
+    networks: [web, agent_1, agent_2, db]
+    depends_on: { postgres: { condition: service_healthy } }
+    environment:
+      # Grundlagen
+      WEBUI_SECRET_KEY_FILE: /app/backend/data/.webui_secret_key
+      WEBUI_NAME: ${WEBUI_NAME:-NAS AI Stack}
+      WEBUI_URL: ${CHAT_URL:?CHAT_URL fehlt, z. B. https://ai.example.com}
+      CORS_ALLOW_ORIGIN: ${CHAT_URL:?CHAT_URL fehlt}
+      WEBUI_SESSION_COOKIE_SECURE: "true"
+      WEBUI_AUTH_COOKIE_SECURE: "true"
+      WEBUI_ADMIN_NAME: Verwaltung
+      WEBUI_ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL fehlt}
+      WEBUI_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD fehlt}
+      DEFAULT_LOCALE: de
+      # Datenschutz und Zugriff
+      ENABLE_SIGNUP: "false"
+      DEFAULT_USER_ROLE: pending
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_USER_WEBHOOKS: "false"
+      ENABLE_AUTOMATION_WEBHOOKS: "false"
+      ENABLE_TETHER: "false"
+      ENABLE_API_KEYS: "false"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      ENABLE_ADMIN_CHAT_ACCESS: "false"
+      ENABLE_ADMIN_EXPORT: "false"
+      BYPASS_ADMIN_ACCESS_CONTROL: "false"
+      ENABLE_CHANNELS: "false"
+      ENABLE_CALENDAR_PUBLISHING: "false"
+      USER_PERMISSIONS_CHAT_ALLOW_OPEN_SHARING: "false"
+      USER_PERMISSIONS_FEATURES_USER_WEBHOOKS: "false"
+      # Modelle (Startwerte; Router, Agenten und Rechte setzt der Container "einrichtung")
+      OPENAI_API_BASE_URLS: https://api.opper.ai/v3/compat
+      OPENAI_API_KEYS: *opper
+      SYSTEM_MODEL_EXTERNAL: *modell
+      TASK_MODEL_EXTERNAL: *modell
+      ENABLE_TAGS_GENERATION: "false"
+      ENABLE_AUTOCOMPLETE_GENERATION: "false"
+      ENABLE_CONTEXT_COMPACTION: "true"
+      CONTEXT_COMPACTION_TOKEN_THRESHOLD: "80000"
+      CONTEXT_COMPACTION_TOKEN_CAP: "100000000"   # nur damit die Agenten ihren eigenen Wert haben dürfen, siehe einrichtung.py
+      # Dokumente (RAG)
+      VECTOR_DB: pgvector
+      PGVECTOR_INITIALIZE_MAX_VECTOR_LENGTH: "1024"
+      PGVECTOR_INDEX_METHOD: hnsw
+      CHUNK_SIZE: "1200"
+      CHUNK_OVERLAP: "150"
+      RETRIEVAL_TOP_K: "8"
+      RAG_FILE_MAX_SIZE: "50"
+      RAG_FILE_MAX_COUNT: "10"
+      PDF_EXTRACT_IMAGES: "true"
+      # Websuche
+      ENABLE_WEB_SEARCH: "true"
+      WEB_SEARCH_ENGINE: searxng
+      SEARXNG_QUERY_URL: http://searxng:8080/search
+      WEB_SEARCH_RESULT_COUNT: "5"
+      # Diktat und Vorlesen
+      AUDIO_STT_ENGINE: openai
+      AUDIO_STT_OPENAI_API_BASE_URL: http://adapter:8000/opper
+      AUDIO_STT_OPENAI_API_KEY: *opper
+      AUDIO_STT_OPENAI_API_REQUEST_FORMAT: json
+      AUDIO_STT_MODEL: ${STT_MODEL:-mistral/voxtral-mini-transcribe-3-0}
+      AUDIO_TTS_ENGINE: openai
+      AUDIO_TTS_OPENAI_API_BASE_URL: https://api.opper.ai/v3/compat
+      AUDIO_TTS_OPENAI_API_KEY: *opper
+      AUDIO_TTS_MODEL: ${TTS_MODEL:-mistral/voxtral-mini-tts-3-0}
+      # Prompts
+@PROMPTS@
+
+@HERMES@
+
+  searxng:               # Websuche für Chat und Agent
+    <<: *common
+    image: searxng/searxng:${SEARXNG_TAG:-2026.12.23-83df62b08}
+    mem_limit: 512m
+    entrypoint: ["/bin/sh", "-c", "export SEARXNG_SECRET=$$(head -c 32 /dev/urandom | base64); exec /usr/local/searxng/entrypoint.sh"]
+    networks: [web, agent_1, agent_2]
+    configs: [{ source: searxng_yml, target: /etc/searxng/settings.yml }]
+
+  presenton:             # Präsentationen
+    <<: *common
+    image: ghcr.io/presenton/presenton:${PRESENTON_TAG:-v0.9.13-beta}
+    mem_limit: 3g
+    ports: ["127.0.0.1:${SLIDES_PORT:-5080}:80"]
+    networks: [web, agent_1, agent_2]
+    volumes: ["presenton:/app_data:nocopy"]
+    depends_on: { einrichtung-start: { condition: service_completed_successfully } }
+    environment:
+      PRESENTON_PUBLIC_URL: ${SLIDES_URL:-}   # Adresse für die Links im Chat
+      AUTH_USERNAME: admin
+      AUTH_PASSWORD: ${SLIDES_PASSWORD:?SLIDES_PASSWORD fehlt}
+      CAN_CHANGE_KEYS: "false"
+      DISABLE_ANONYMOUS_TRACKING: "true"
+      LLM: custom
+      CUSTOM_LLM_URL: https://api.opper.ai/v3/compat
+      CUSTOM_LLM_API_KEY: *opper
+      CUSTOM_MODEL: *modell
+      IMAGE_PROVIDER: openai_compatible
+      OPENAI_COMPAT_IMAGE_BASE_URL: http://adapter:8000/folien   # der Adapter nimmt Melious, sobald MELIOUS_API_KEY gesetzt ist
+      OPENAI_COMPAT_IMAGE_API_KEY: ${MELIOUS_API_KEY:-${OPPER_API_KEY}}
+      OPENAI_COMPAT_IMAGE_MODEL: *bild
+
+  waechter:              # eigener Code: prüft auf dem NAS, was die Agenten lesen, bevor es an Opper geht
+    <<: *common
+    image: python:${PYTHON_SLIM_TAG:-3.13.13-slim-bookworm}
+    command: ["python", "-u", "/hub/waechter.py"]
+    user: "65534:65534"
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    mem_limit: 1g
+    networks: [web, agent_1, agent_2]
+    environment:
+      LLM_BASE_URL: https://api.opper.ai/v3/compat
+      LLM_API_KEY: *opper    # die Agenten kennen diesen Schlüssel nicht
+      MODEL: *modell
+      HOME: /tmp
+    volumes: ["waechter:/daten:nocopy"]
+    configs: [{ source: waechter_py, target: /hub/waechter.py }]
+    depends_on: { einrichtung-start: { condition: service_completed_successfully } }
+
+  adapter:               # eigener Code: übersetzt Diktat und Bilder für Opper und Melious
+    <<: [*common, *python]
+    command: ["python", "/hub/adapter.py"]
+    user: "65534:65534"
+    cap_drop: [ALL]
+    networks: [web]
+    environment:
+      PYTHONUNBUFFERED: "1"
+      FOLIEN_MODELL: ${MELIOUS_API_KEY:+${MELIOUS_IMAGE_MODEL:-flux-2-klein-9b}}
+      MELIOUS_API_KEY: ${MELIOUS_API_KEY:-}
+      OPPER_API_KEY: *opper      # nur zum Ausweichen, falls Melious ausfällt
+      IMAGE_MODEL: *bild
+      EMBEDDING_MODEL: *einbettung
+    configs: [{ source: adapter_py, target: /hub/adapter.py }]
+
+@MAIL@
+
+networks:
+  web:
+  agent_1:              # Agent und Postfach von Person 1
+  agent_2:              # Agent und Postfach von Person 2
+  db: { internal: true }
+
+# Ordner legt "einrichtung-start" an. "nocopy" oben: Docker bindet sie erst beim Start ein, nicht schon beim Anlegen.
+volumes:
+@VOLUMES@

@@ -1,0 +1,278 @@
+# Tab-ID | [Abschnitt/]Feld | Quelle (Variable, "Einrichtung", oder "-" = Standard von Open WebUI) | Grund
+admin-general|WebUI-URL|CHAT_URL|Adresse für Links und Anmelde-Cookies.
+admin-authentication|Standard-Benutzerrolle|DEFAULT_USER_ROLE|Falls doch ein Konto entsteht, wartet es auf dich.
+admin-authentication|Standardgruppe|-|Gruppen sind bei 4 Personen unnötig.
+admin-authentication|Anmeldeformular|-|Anmeldung mit E-Mail und Passwort.
+admin-authentication|Neuregistrierungen|ENABLE_SIGNUP|Nur deine 4 Konten.
+admin-authentication|API-Schlüssel|ENABLE_API_KEYS|Niemand braucht sie, weniger Angriffsfläche.
+admin-authentication|Maximale Dauer einer Browsersitzung|-|Vier Wochen ohne neue Anmeldung.
+admin-authentication|Erneute Authentifizierung erforderlich|-|Schützt Passwort- und Kontoänderungen.
+admin-authentication|Zeitfenster für die erneute Authentifizierung|-|Fünf Minuten reichen.
+admin-authentication|Authenticator für alle Benutzer vorschreiben|-|Erst in Schritt 7 von Hand einschalten. Vorher würde es die automatische Einrichtung aussperren.
+admin-authentication|Administrator-Kontaktdaten|-|Zeigt wartenden Konten, wen sie fragen können.
+admin-authentication|Admin-Kontakt-E-Mail|-|Leer: Es gibt keine wartenden Konten.
+admin-authentication|Titel des Overlays 'Ausstehende Kontoaktivierung'|-|Wird nicht gebraucht.
+admin-authentication|Inhalt des Overlays 'Ausstehende Kontoaktivierung'|-|Wird nicht gebraucht.
+admin-authentication|LDAP|-|Kein Verzeichnisdienst.
+admin-authentication|OAuth / OIDC|-|Hauptschalter. Ohne Anbieter-URL und Client-ID bleibt er wirkungslos.
+admin-authentication|Anbietername|-|Ohne Wirkung, kein Anbieter eingetragen.
+admin-authentication|Anbieter-URL|-|Leer lassen. Das schaltet OAuth praktisch aus.
+admin-authentication|Client-ID|-|Leer lassen.
+admin-authentication|Client-Secret|-|Leer lassen.
+admin-authentication|Client Secret eingeben|-|Leer lassen (Beschriftung des Eingabefelds).
+admin-authentication|Redirect-URI|-|Leer lassen.
+admin-authentication|Scopes|-|Ohne Wirkung.
+admin-authentication|E-Mail-Claim|-|Ohne Wirkung.
+admin-authentication|Benutzername-Claim|-|Ohne Wirkung.
+admin-authentication|Bild-Claim|-|Ohne Wirkung.
+admin-authentication|Sub-Claim|-|Ohne Wirkung.
+admin-authentication|Registrierung über OAuth|-|Keine neuen Konten.
+admin-authentication|Konten anhand der E-Mail-Adresse zusammenführen|-|Ohne OAuth unnötig und riskant.
+admin-authentication|Automatische Weiterleitung|-|Ohne OAuth unnötig.
+admin-authentication|Erlaubte Domains|-|Ohne Wirkung.
+admin-authentication|Rollenzuordnung|-|Ohne OAuth unnötig.
+admin-authentication|Gruppenzuordnung|-|Ohne OAuth unnötig.
+admin-authentication|E-Mail aktualisieren|-|Ohne OAuth unnötig.
+admin-authentication|Name aktualisieren|-|Ohne OAuth unnötig.
+admin-authentication|Bild aktualisieren|-|Ohne OAuth unnötig.
+admin-features|Notizen|-|Eigene Notizen, bleiben auf dem NAS.
+admin-features|Kanäle|ENABLE_CHANNELS|Gruppenchat, nicht verlangt.
+admin-features|Teams|-|Nicht verlangt.
+admin-features|Aufgaben|-|Nicht verlangt.
+admin-features|Canvas|-|Zeichenfläche für gemeinsame Entwürfe mit dem Modell.
+admin-features|Artefakte|-|Zeigt erzeugte Seiten und Diagramme an.
+admin-features|Benutzerstatus|-|Harmlos, nur intern sichtbar.
+admin-features|Kalender|-|Eigener Kalender, bleibt auf dem NAS.
+admin-features|Kalenderabonnements|-|Holt fremde Kalender ab, sendet nichts.
+admin-features|Kalenderveröffentlichung|ENABLE_CALENDAR_PUBLISHING|Würde Kalender-Links nach außen erzeugen.
+admin-features|CalDAV-Kalender|-|Verbindet eigene Kalender, wenn du es willst.
+admin-features|Automatisierungen|-|Nur der Admin darf sie nutzen, siehe Berechtigungen.
+admin-features|Automatisierungs-Webhooks|ENABLE_AUTOMATION_WEBHOOKS|Keine Webhooks nach außen.
+admin-features|Zeitlimit für Code-Automatisierung|-|Sekunden, reicht aus.
+admin-features|Apps|-|Nicht verlangt.
+admin-features|Tether|ENABLE_TETHER|Darüber liefen eigene direkte Verbindungen der Nutzer.
+admin-features|Ordner|-|Chats nach Themen ordnen.
+admin-features|Maximale Dateianzahl pro Ordner|-|Leer: keine Grenze nötig.
+admin-features|Erinnerungen|-|Merkt sich Vorlieben je Person.
+admin-features|Erinnerungen im Systemkontext|-|Nutzt sie in neuen Chats.
+admin-features|Kommentare|-|Nicht verlangt.
+admin-features|Bewertung von Nachrichten|-|Daumen hoch oder runter, bleibt intern.
+admin-features|Teilen mit der Community|ENABLE_COMMUNITY_SHARING|Keine Chats an openwebui.com.
+admin-features|Antwort-Wasserzeichen|-|Leer: kein Zusatz beim Kopieren.
+admin-features|Leselimit für Chats|-|Leer: Standard reicht.
+admin-features|Kontextverdichtung|ENABLE_CONTEXT_COMPACTION|Lange Chats bleiben schnell und günstig.
+admin-features|Modell für Kontextverdichtung|-|Nutzt das Modell des Chats.
+admin-features|Token-Schwellenwert|CONTEXT_COMPACTION_TOKEN_THRESHOLD|Ab dieser Länge wird verdichtet. Das Modell könnte mehr, es würde nur teurer.
+admin-features|Token-Obergrenze|-|Folgt dem Schwellenwert.
+admin-features|Beibehaltene Nachrichten|-|Die neuesten 40 bleiben wörtlich.
+admin-features|Prompt für Kontextverdichtung|CONTEXT_COMPACTION_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-features|Benachrichtigungen|-|Meldung im Browser, wenn eine Antwort fertig ist.
+admin-features|Benutzer-Webhooks|ENABLE_USER_WEBHOOKS|Keine Webhooks nach außen.
+admin-features|Limit für Werkzeugausgaben|-|Zeichen je Werkzeug, schützt vor riesigen Antworten.
+admin-features|Werkzeug-Sandbox|-|Nicht verlangt. Terminal und Befehle übernimmt Hermes.
+admin-features|Labels für Werkzeugaufrufe|-|Kosmetik, kostet zusätzliche Anfragen.
+admin-features|Programmatischer Werkzeugaufruf / EXPERIMENTELL|-|Experimentell, bleibt aus.
+admin-features|Visualisierungs-Prompt|VISUALIZATION_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-features|Werkzeug-Berechtigungen / EXPERIMENTELL|-|Experimentell, bleibt aus.
+admin-features|Werkzeugsuche / EXPERIMENTELL|-|Bei einem Werkzeug unnötig.
+admin-features|Ausgewählte Skills bei Bedarf laden|-|Keine Skills eingerichtet.
+admin-features|Leselimit für Skills|-|Leer: Standard.
+admin-features|Länge der Skill-Vorschau|-|Leer: Standard.
+admin-system-model|Lokales Systemmodell|-|Gilt nur für Ollama, das ist aus.
+admin-system-model|Externes Systemmodell|SYSTEM_MODEL_EXTERNAL|Der günstige Helfer für Titel, Suche und Folgefragen.
+admin-system-model|Titelgenerierung|-|Chats bekommen einen Namen.
+admin-system-model|Modell für die Titelgenerierung|-|„Standard“ heißt: Systemmodell.
+admin-system-model|Titelgenerierungs-Prompt|TITLE_GENERATION_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-system-model|Folgefragen-Generierung|-|Drei Vorschläge unter jeder Antwort.
+admin-system-model|Modell für die Generierung von Folgefragen|-|Systemmodell.
+admin-system-model|Prompt für Folgefragen-Generierung|FOLLOW_UP_GENERATION_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-system-model|Tag-Generierung|ENABLE_TAGS_GENERATION|Spart eine Anfrage je Chat.
+admin-system-model|Abfrage-Generierung|-|Macht aus der Frage eine Suche in Dokumenten.
+admin-system-model|Suchanfragen-Generierung|-|Macht aus der Frage eine Websuche.
+admin-system-model|Modell für die Abfragegenerierung|-|Systemmodell.
+admin-system-model|Abfrage-Generierungs-Prompt|QUERY_GENERATION_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-system-model|Autovervollständigung|ENABLE_AUTOCOMPLETE_GENERATION|Würde bei jedem Tippen eine Anfrage senden.
+admin-system-model|Prompt für Bild-Prompt-Generierung|IMAGE_PROMPT_GENERATION_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-system-model|Prompt für Sprachmodus|-|An, damit der eigene Prompt gilt.
+admin-system-model|Prompt-Vorlage|VOICE_MODE_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-system-model|Prompt für Werkzeug-Funktionsaufrufe|TOOLS_FUNCTION_CALLING_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-interface|Sichtbare Steuerelemente|-|Aufklappliste. Nichts ausgeblendet.
+admin-db|Konfiguration importieren|-|Knopf, kein Wert. Nur zum Zurückspielen eines eigenen Exports.
+admin-db|Konfiguration exportieren|-|Knopf, kein Wert. Die Datei enthält deine Schlüssel, also nie weitergeben.
+admin-connections|OpenAI-kompatibel|Einrichtung|Opper und die Agenten laufen darüber.
+admin-connections|Ollama|ENABLE_OLLAMA_API|Keine Modelle auf dem NAS, es hat keine Grafikkarte.
+admin-subagents|Subagents aktivieren|-|Nicht verlangt, würde mehr Anfragen auslösen.
+admin-documents|Engine zur Inhaltsextraktion|-|Liest PDF, Word, Excel und PowerPoint ohne Zusatzdienst.
+admin-documents|Unterstützte Medien-MIME-Typen|-|Leer: Standard.
+admin-documents|Bilder aus PDFs extrahieren (OCR)|PDF_EXTRACT_IMAGES|Erkennt Text in gescannten Seiten.
+admin-documents|PDF-Loader-Modus|-|Seite für Seite, so stimmen die Seitenangaben.
+admin-documents|Embedding und Retrieval umgehen|-|Sonst ginge immer das ganze Dokument ans Modell.
+admin-documents|Text-Splitter|-|Einfach und zuverlässig.
+admin-documents|Markdown-Header-Text-Splitter|-|Trennt an Überschriften.
+admin-documents|Chunk-Größe|CHUNK_SIZE|Zeichen je Abschnitt. Gut für Verträge und Anleitungen.
+admin-documents|Chunk-Überlappung|CHUNK_OVERLAP|Sätze an der Grenze gehen nicht verloren.
+admin-documents|Zielwert für minimale Chunk-Größe|-|0: nicht zusammenfassen.
+admin-documents|Embedding-Modell-Engine|Einrichtung|OpenAI-Format, Ziel ist Opper.
+admin-documents|API-Basis-URL|Einrichtung|Derselbe Zugang wie für den Chat.
+admin-documents|API-Schlüssel|Einrichtung|Derselbe Schlüssel wie für den Chat.
+admin-documents|Embedding-Modell|Einrichtung|Beste Suchqualität der verglichenen Modelle. Nach dem ersten Dokument kein anderes Modell nehmen.
+admin-documents|Embedding-Batch-Größe|Einrichtung|16 Abschnitte je Anfrage.
+admin-documents|Asynchrone Embedding-Verarbeitung|Einrichtung|Große Dateien gehen schneller.
+admin-documents|Gleichzeitige Embedding-Anfragen|Einrichtung|2: schont Limits des Anbieters.
+admin-documents|Suchanfragenpräfix|-|Leer: Das Modell arbeitet auch ohne.
+admin-documents|Inhaltspräfix|-|Leer lassen.
+admin-documents|Typ des Volltext-Schwellenwerts|-|Zählt Zeichen.
+admin-documents|Volltext-Schwellenwert (Zeichen)|-|Kurze Dateien gehen ganz ans Modell.
+admin-documents|Vollkontext-Modus|-|Aus, sonst wird jede Frage teuer.
+admin-documents|Hybride Suche|-|Bräuchte ein weiteres Modell zum Sortieren.
+admin-documents|Reranking-Batch-Größe|-|Ohne Hybridsuche ohne Wirkung.
+admin-documents|Top-K|RETRIEVAL_TOP_K|8 Fundstellen je Frage.
+admin-documents|RAG-Vorlage|RETRIEVAL_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+admin-documents|Vektordatenbank|VECTOR_DB|Nur eine Ansicht. Die Daten liegen in PostgreSQL mit pgvector.
+admin-documents|Erlaubte Dateiendungen|-|Leer: alle.
+admin-documents|Max. Uploadgröße|RAG_FILE_MAX_SIZE|MB je Datei, schont den Speicher.
+admin-documents|Max. Anzahl Uploads|RAG_FILE_MAX_COUNT|Dateien auf einmal.
+admin-documents|Batch-Upload-Limit für Wissensspeicher|-|Leer: keine Grenze.
+admin-documents|Dateigrößenlimit für Wissensspeicher|-|Leer: keine eigene Grenze.
+admin-documents|Dateianzahllimit für Wissensspeicher|-|Leer: keine Grenze.
+admin-documents|Bildkompressionsbreite|-|Leer: Bilder bleiben scharf.
+admin-documents|Bildkompressionshöhe|-|Leer: Bilder bleiben scharf.
+admin-documents|Google Drive|-|Keine Cloud-Ablage.
+admin-documents|OneDrive|-|Keine Cloud-Ablage.
+admin-documents|Upload-Verzeichnis zurücksetzen|-|Knopf. Löscht alle hochgeladenen Dateien. Nicht drücken.
+admin-documents|Vektorspeicher/Wissen zurücksetzen|-|Knopf. Löscht den Suchindex. Nicht drücken.
+admin-documents|Vektoren neu indizieren|-|Knopf. Nur nach einem Wechsel des Embedding-Modells.
+admin-web|Websuche|ENABLE_WEB_SEARCH|Aktuelle Antworten.
+admin-web|Websuche-Bestätigung|-|Keine Rückfrage vor jeder Suche.
+admin-web|Web-Suchmaschine|WEB_SEARCH_ENGINE|Eigene Suche auf dem NAS, kein Schlüssel.
+admin-web|Searxng-Abfrage-URL|SEARXNG_QUERY_URL|Nur im Docker-Netz erreichbar.
+admin-web|SearxNG-Suchsprache (all, en, es, de, fr, etc.)|-|Alle Sprachen, die Frage entscheidet.
+admin-web|Suchlimits|-|Sammelzeile für die zwei Felder darunter.
+admin-web|Anzahl der Suchergebnisse|WEB_SEARCH_RESULT_COUNT|Fünf Treffer je Anfrage.
+admin-web|Suche/Gleichzeitige Anfragen|-|0: keine Grenze.
+admin-web|Max. Inhaltslänge für Fetch URL|-|Leer: Standard.
+admin-web|Domain-Filterliste|-|Leer: keine Sperren.
+admin-web|Embedding und Retrieval umgehen|-|Webseiten werden nach Relevanz gekürzt.
+admin-web|Web-Loader umgehen|-|Seiten werden ganz gelesen, nicht nur der Vorspann.
+admin-web|Proxy-Umgebung vertrauen|-|Ohne Proxy ohne Wirkung.
+admin-web|Web-Loader-Engine|-|Eingebaut, kein Zusatzdienst.
+admin-web|Timeout|-|Leer: Standard.
+admin-web|SSL-Zertifikat prüfen|-|Immer an lassen.
+admin-web|Loader/Gleichzeitige Anfragen|-|10 Seiten zugleich.
+admin-web|YouTube-Sprache|-|Sprache der Untertitel. Bei Bedarf „de“ ergänzen.
+admin-web|YouTube-Proxy-URL|-|Leer lassen.
+admin-images|Bildgenerierung|Einrichtung|Bilder im Chat erzeugen.
+admin-images|Bildbearbeitung|Einrichtung|Der Adapter kann nur erzeugen, nicht bearbeiten.
+admin-images|Standardmodell für Bildgenerierung|Einrichtung|Google zuerst, wie von dir gewünscht.
+admin-images|Videogenerierung|-|Teuer und nicht verlangt.
+admin-audio|Anrufmodus|-|Diktat, Antwort, Vorlesen nacheinander.
+admin-audio|Sprache-zu-Text-Engine|AUDIO_STT_ENGINE|OpenAI-Format, Ziel ist der Adapter.
+admin-audio|Unterstützte MIME-Typen|-|Leer: Standard.
+admin-audio|Sprache-zu-Text/API-Basis-URL|AUDIO_STT_OPENAI_API_BASE_URL|Der Adapter reicht an Opper weiter.
+admin-audio|API-Schlüssel|OPPER_API_KEY|Derselbe Schlüssel wie für den Chat.
+admin-audio|Anfrageformat|AUDIO_STT_OPENAI_API_REQUEST_FORMAT|Muss JSON sein, sonst versteht der Adapter die Aufnahme nicht.
+admin-audio|STT-Modell|STT_MODEL|EU, keine Speicherung.
+admin-audio|Text-zu-Sprache-Engine|AUDIO_TTS_ENGINE|OpenAI-Format, direkt zu Opper.
+admin-audio|Text-zu-Sprache/API-Basis-URL|AUDIO_TTS_OPENAI_API_BASE_URL|Opper versteht dieses Format selbst.
+admin-audio|TTS-Stimme|Einrichtung|Beispielwert aus dem Test. Bei dir steht die erste deutsche Stimme aus deiner Liste.
+admin-audio|TTS-Modell|TTS_MODEL|EU, keine Speicherung.
+admin-audio|Weitere Parameter|-|Leer.
+admin-audio|Aufteilung der Antwort|-|Liest Satz für Satz, startet schneller.
+admin-code-execution|Codeausführung aktivieren|-|Codeblöcke im Chat ausführen.
+admin-code-execution|Engine zur Codeausführung|-|Läuft im Browser der Person, nicht auf dem NAS.
+admin-code-execution|Code-Interpreter aktivieren|-|Das Modell rechnet nach und zeichnet Diagramme.
+admin-code-execution|Code-Interpreter-Engine|-|Läuft im Browser der Person, nicht auf dem NAS.
+admin-code-execution|Prompt-Vorlage für Code-Interpreter|CODE_INTERPRETER_PROMPT_TEMPLATE|Eigener Prompt, siehe Seite „Prompts“.
+rechte|Modellzugriff|-|Modelle pflegst nur du.
+rechte|Wissenszugriff|-|Dateien im Chat gehen trotzdem. Einschalten, wenn andere eigene Wissenssammlungen anlegen sollen.
+rechte|Prompt-Zugriff|-|Prompt-Vorlagen pflegst nur du.
+rechte|Werkzeugzugriff|-|Aus lassen: Werkzeuge führen Code auf dem Server aus.
+rechte|Skills-Zugriff|-|Nicht verlangt.
+rechte|Modelle teilen|-|Nichts zu teilen.
+rechte|Wissen teilen|-|Nichts zu teilen.
+rechte|Prompts teilen|-|Nichts zu teilen.
+rechte|Werkzeuge teilen|-|Nichts zu teilen.
+rechte|Teilen von Skills|-|Nichts zu teilen.
+rechte|Notizen teilen|-|Notizen bleiben privat.
+rechte|Canvas-Flächen teilen|-|Bleiben privat.
+rechte|Artefakte teilen|-|Bleiben privat.
+rechte|Ordnerfreigabe|-|Ordner bleiben privat.
+rechte|Automatisierungen teilen|-|Nicht verlangt.
+rechte|Öffentliche Chat-Freigabe|-|Chats bleiben privat.
+rechte|Offene Chat-Freigabe|USER_PERMISSIONS_CHAT_ALLOW_OPEN_SHARING|Kein Link, der ohne Anmeldung funktioniert.
+rechte|Öffentliche Kalenderfreigabe|-|Kalender bleiben privat.
+rechte|Teilen mit Benutzern erlauben|-|Gezieltes Teilen zwischen euch.
+rechte|Teilen mit Gruppen erlauben|-|Ohne Gruppen ohne Wirkung.
+rechte|Dateiupload erlauben|-|Dokumente befragen.
+rechte|Webseiten-Upload erlauben|-|Links lesen lassen.
+rechte|Chat-Steuerung erlauben|-|Seitenleiste für Feineinstellungen.
+rechte|Chat-Valves erlauben|-|Harmlos.
+rechte|Chat-System-Prompt erlauben|-|Eigene Vorgaben je Chat.
+rechte|Chat-Parameter erlauben|-|Zum Beispiel die Denkstufe je Chat.
+rechte|Bearbeiten von Chats erlauben|-|Eigene Nachrichten berichtigen.
+rechte|Löschen von Chats erlauben|-|Jeder löscht seine Chats selbst.
+rechte|Löschen von Nachrichten erlauben|-|Jeder löscht selbst.
+rechte|Fortsetzung der Antwort erlauben|-|Abgebrochene Antworten weiterführen.
+rechte|Antwort-Neugenerierung erlauben|-|Neue Antwort anfordern.
+rechte|Antwortbewertung erlauben|-|Bleibt intern.
+rechte|Chat-Teilen erlauben|-|Nur mit angemeldeten Personen.
+rechte|Chat-Export erlauben|-|Eigene Chats sichern.
+rechte|Chat-Import erlauben|-|Eigene Chats zurückholen.
+rechte|Sprache-zu-Text erlauben|-|Diktat für alle.
+rechte|Text-zu-Sprache erlauben|-|Vorlesen für alle.
+rechte|Anruffunktion erlauben|-|Sprachgespräch für alle.
+rechte|Mehrere Modelle im Chat erlauben|-|Vergleich zweier Antworten.
+rechte|Temporäre Chats erlauben|-|Chats ohne Verlauf.
+rechte|Temporären Chat erzwingen|-|Sonst gäbe es keinen Verlauf.
+rechte|Neben-Chat erlauben|-|Nicht verlangt.
+rechte|Notizen|-|Für alle.
+rechte|Canvas|-|Für alle.
+rechte|Artefakte|-|Für alle.
+rechte|Ordner|-|Für alle.
+rechte|Websuche|-|Für alle.
+rechte|Bildgenerierung|-|Für alle. Bilder kosten am meisten, bei Bedarf hier sperren.
+rechte|Code-Interpreter|-|Für alle, läuft im eigenen Browser.
+rechte|Erinnerungen|-|Je Person getrennt.
+rechte|Automatisierungen|-|Nur der Admin. Laufen ohne Aufsicht und kosten Geld.
+rechte|Kalender|-|Für alle.
+rechte|Zugriff auf Oberflächeneinstellungen|-|Design und Sprache selbst wählen.
+verbindung|URL|OPENAI_API_BASE_URLS|Opper, EU-Zugang zu allen Modellen.
+verbindung|Umschalten, ob die aktuelle Verbindung aktiv ist.|Einrichtung|An.
+verbindung|Authentifizierung|Einrichtung|Schlüssel im Kopf der Anfrage.
+verbindung|API-Schlüssel|OPPER_API_KEY|Nie weitergeben.
+verbindung|API-Typ|-|Das Format, das Opper hier anbietet.
+verbindung|Anbieter|-|Kein Sonderfall.
+verbindung|Präfix-ID|-|Leer: Modellnamen bleiben unverändert.
+verbindung|Passthrough-Parameter|-|Leer.
+verbindung|Cookies weiterleiten|-|Aus. Anmelde-Cookies gehen nie an Anbieter.
+verbindung|Header|-|Leer.
+agent|URL|Einrichtung|Adresse des eigenen Hermes-Profils, nur im Docker-Netz.
+agent|Umschalten, ob die aktuelle Verbindung aktiv ist.|Einrichtung|An.
+agent|Authentifizierung|Einrichtung|Jede Person hat einen eigenen Schlüssel.
+agent|API-Schlüssel|Einrichtung|Automatisch erzeugt, liegt nur auf dem NAS.
+agent|API-Typ|-|Das Format der Gateway-API.
+agent|Anbieter|-|Kein Sonderfall.
+agent|Präfix-ID|-|Leer.
+agent|Passthrough-Parameter|-|Leer.
+agent|Cookies weiterleiten|-|Aus.
+agent|Header|-|Leer.
+bild|Verbindungstyp|Einrichtung|Der Adapter spricht dieses Format.
+bild|Name|Einrichtung|So steht es in der Auswahl.
+bild|URL|Einrichtung|Für Melious: http://adapter:8000/melious
+bild|Umschalten, ob die aktuelle Verbindung aktiv ist.|Einrichtung|An.
+bild|Authentifizierung|Einrichtung|Schlüssel im Kopf der Anfrage.
+bild|API-Schlüssel|Einrichtung|Bei Google der Opper-Schlüssel, bei Melious dessen eigener.
+bild|Modell-ID hinzufügen|IMAGE_MODEL|vertexai/gemini-2.5-flash-image, bei Melious flux-2-dev.
+bild|Bildgröße|Einrichtung|Quadrat, gut für fast alles.
+bild|Bildgröße für Bearbeitungen|-|Bearbeiten ist aus.
+bild|API-Version|-|Leer.
+bild|Header|-|Leer.
+bild|Zusätzliche Parameter|-|Leer.
+werkzeug|Name|Einrichtung|Präsentationen
+werkzeug|Verbindungs-ID|Einrichtung|presenton
+werkzeug|Beschreibung|-|Leer.
+werkzeug|URL|Einrichtung|http://presenton:80/mcp, nur im Docker-Netz.
+werkzeug|Authentifizierung|Einrichtung|Bearer
+werkzeug|API-Schlüssel|Einrichtung|Automatisch in Presenton erzeugt, wird nach 300 Tagen beim nächsten Deploy erneuert.
+werkzeug|Header|-|Leer.
+werkzeug|Filterliste für Funktionsnamen|-|Leer: alle Funktionen.
